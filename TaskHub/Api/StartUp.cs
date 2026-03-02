@@ -1,3 +1,4 @@
+using Api.Middlewares;
 using Api.UseCases.Users;
 using Api.UseCases.Users.Interfaces;
 using Dal;
@@ -36,9 +37,9 @@ public sealed class Startup
         services.AddControllers();
         services.AddDal();
         services.AddLogic();
-        
+
         services.AddScoped<IManageUserUseCase, ManageUserUseCase>();
-        
+
         services.AddCors(options =>
         {
             options.AddDefaultPolicy(builder =>
@@ -69,6 +70,9 @@ public sealed class Startup
     /// <param name="app">Построитель приложения</param>
     public void Configure(IApplicationBuilder app)
     {
+        app.UseMiddleware<ResponseTimeMiddleware>();
+        app.UseMiddleware<StudentInfoMiddleware>();
+
         if (Environment.IsDevelopment())
         {
             app.UseDeveloperExceptionPage();
