@@ -11,3 +11,10 @@
    dotnet build Api/Api.csproj
 3) Применяем миграции:
    dotnet ef database update --project Dal --startup-project Api --context UserDbContext
+
+Команды для миграций задач (TaskDbContext):
+1) Миграция уже создана и лежит в Dal/Migrations/TaskMigrations
+   (если нужно её пересоздать:
+   dotnet ef migrations add CreateTasks --project Dal --startup-project Api --context TaskDbContext --output-dir Migrations/TaskMigrations)
+2) Применяем миграции задач:
+   dotnet ef database update --project Dal --startup-project Api --context TaskDbContext
